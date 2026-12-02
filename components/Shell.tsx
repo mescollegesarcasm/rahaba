@@ -1,0 +1,6 @@
+"use client";
+import Sidebar from "./Sidebar";
+import { Bell, Search, Menu } from "lucide-react";
+export default function Shell({children,title="Overview"}:{children:React.ReactNode,title?:string}) {
+ return <><Sidebar/><main className="min-h-screen lg:pl-[258px]"><header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-slate-200/80 bg-[#f5f7fb]/90 px-5 backdrop-blur md:px-9"><div className="flex items-center gap-3"><button className="rounded-lg bg-white p-2 text-slate-500 lg:hidden"><Menu size={18}/></button><div><div className="text-xs text-slate-400">RAHABA / Workspace</div><h1 className="text-lg font-extrabold tracking-tight">{title}</h1></div></div><div className="flex items-center gap-3"><div className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-400 sm:flex"><Search size={14}/> Search anything <kbd className="ml-5 rounded bg-slate-100 px-1.5 py-1">⌘ K</kbd></div><button className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-500"><Bell size={17}/></button><div className="grid h-9 w-9 place-items-center rounded-full bg-[#e5eaff] text-xs font-extrabold text-blue">JS</div></div></header><div className="mx-auto max-w-[1440px] px-5 py-7 md:px-9 md:py-9">{children}</div></main></>
+}
